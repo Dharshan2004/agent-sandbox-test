@@ -87,7 +87,7 @@ function renderResults(results) {
     <div class="winner-banner" data-testid="winner">${winnerText}</div>
     ${results.results.map((r) => `
       <div class="bar-row ${results.winners.includes(r.name) ? 'winner' : ''}" data-testid="result-row">
-        <div class="bar-label"><span>${esc(r.name)}</span><span>${r.votes} votes (${r.percentage}%)</span></div>
+        <div class="bar-label"><span>${esc(r.name)}</span><span>${r.votes} ${r.votes === 1 ? 'vote' : 'votes'} (${r.percentage}%)</span></div>
         <div class="bar"><span style="width:${r.percentage}%"></span></div>
       </div>`).join('')}
     <p class="muted">Total votes: ${results.totalVotes}</p>`;
@@ -132,8 +132,8 @@ async function renderElection(id) {
         body: { voterId: form.voterId.value, candidateId: choice && choice.value },
       });
       form.reset();
-      message(msg, 'Your vote was recorded. Thank you!', 'success');
       document.getElementById('results-body').innerHTML = renderResults(await api(`/elections/${id}/results`));
+      message(msg, 'Your vote was recorded. Thank you!', 'success');
     } catch (err) {
       message(msg, err.message);
     }
