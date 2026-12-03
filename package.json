@@ -1,0 +1,14 @@
+{
+  "name": "agent-sandbox-test",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Throwaway sandbox for testing coding-agent tools, with a small election voting app",
+  "main": "hello.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
